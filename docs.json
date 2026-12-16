@@ -1,6 +1,6 @@
 {
   "$schema": "https://context7.com/schema/docs7.json",
-  "name": "wavelog",
+  "name": "WaveLogGate",
   "description": "An organized station list that tunes your radio through flrig.",
   "colors": {
     "primary": "#16A34A"
@@ -18,11 +18,11 @@
     {
       "title": "Copy prompt",
       "description": "Paste it into Claude Code, Cursor or any agent.",
-      "copy": "Help me set up wavelog with Flrig-EMCOMM. Read https://flrig.ab0h.com/llms.txt first."
+      "copy": "Help me set up WaveLogGate with wavelog and Flrig-EMCOMM. Read https://flrig.ab0h.com/llms.txt first."
     },
     {
       "title": "Source code on GitHub",
-      "href": "https://github.com/timlricke-stack/wavelog.git"
+      "href": "https://github.com/timlricke-stack/WaveLogGate.git"
     }
   ]
 }
