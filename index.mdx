@@ -1,0 +1,40 @@
+---
+title: Overview
+description: What Wavelog is, how it is built, and the main features it provides.
+---
+
+Wavelog is a self-hosted PHP web application for logging amateur radio contacts. You run it on your own server and reach it with any web browser — no desktop client is required. It is an enhanced fork of [Cloudlog](https://github.com/magicbug/Cloudlog).
+
+## What Wavelog does
+
+The core job is the logbook: recording QSOs with callsign, band, mode, date, time, frequency, signal reports, and station details. Around that core it adds lookup and enrichment (callsign, DXCC, and grid lookups), QSL handling (LoTW, eQSL, Clublog, and paper labels), awards tracking, maps, contesting tools, and an API for external clients.
+
+## High-level architecture
+
+| Layer | What it uses |
+| ----- | ------------ |
+| Language | PHP 8.2 – 8.5 |
+| Framework | CodeIgniter 3 |
+| Front-end | Bootstrap 5 |
+| Database | MySQL 8+ or MariaDB 10.11+ |
+| Web server | Apache2 (recommended) or nginx |
+
+Controllers live in `application/controllers`, models in `application/models`, and views in `application/views`. Installable dependencies are vendored under `src`, and the framework itself sits in `system`.
+
+A station can be reached in several ways: directly through the web UI, through the WavelogGate client for CAT data transfer from your rig, or through the API. Docker images are provided alongside the classic LAMP install.
+
+## Main features
+
+- **Logbook** — manual entry, live and advanced search, import and export (ADIF, CSV, Cabrillo), and an advanced logbook view.
+- **Satellite tracking** — the Hamsat and Satellite sections track amateur satellites and predict passes.
+- **Contesting** — contest calendars, contest logging, and Cabrillo export.
+- **Awards and maps** — DXCC and other awards, grid maps, distance records, and a world map.
+- **QSL** — LoTW, eQSL, Clublog, and label design and printing.
+- **Stations** — multiple station locations with their own profiles and setup.
+- **API** — a token-based API for integrations and third-party clients.
+
+## Satellite tracking and prediction
+
+The satellite features use the **Predict** component under `src/predict`. Predict is a partial PHP port of [Gpredict](http://gpredict.oz9aec.net/) that supports real-time tracking and orbit prediction of satellites from two-line element (TLE) sets. It implements the **SGP4** and **SDP4** models for prediction, covering near-earth and deep-space orbits respectively. The port keeps the style and organisation of the original C code while scoping methods into classes, so upstream changes can be integrated over time; only the prediction routines are ported.
+
+Satellite data can be supplied as legacy TLE text or as OMM JSON, which `Predict_TLE` parses before a pass is computed.
